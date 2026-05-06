@@ -134,4 +134,86 @@ git push
 ❌ Editing files from main repo root instead of inside submodule
 
 ---
- 
+# 🔄 If You Want Latest Submodule Automatically
+
+Instead of locking to a commit:
+
+```bash
+git submodule update --remote
+```
+
+👉 This pulls latest from submodule repo
+
+---
+
+# ⚠️ Common Mistake
+
+❌ You update submodule
+❌ You push submodule
+❌ BUT you forget:
+
+```bash
+git add android-app
+git commit
+```
+
+👉 Result: other machines don’t see update
+
+---
+
+# 🔁 Full Workflow Summary
+
+## On Android PC:
+
+```bash
+cd android-app
+git pull
+# work
+git commit -m "update"
+git push
+
+cd ..
+git add android-app
+git commit -m "update submodule pointer"
+git push
+```
+
+---
+
+## On Flask PC:
+
+```bash
+git pull
+git submodule update --init --recursive
+```
+
+---
+
+# 🧠 Mental Model
+
+Think of submodule like:
+
+> “main repo stores a *bookmark* to a specific version of android-app”
+
+You must update the bookmark manually.
+
+---
+
+# 🔥 Pro Tip (Less Friction)
+
+If this feels annoying…
+
+👉 That’s why many developers avoid submodules unless necessary 😅
+
+---
+
+# ✅ Final Answer
+
+To update/pull submodule:
+
+✔ After updating → commit it in main repo
+✔ On other machine → run:
+
+```bash
+git submodule update --init --recursive
+```
